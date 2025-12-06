@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Player Scoring Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-card h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ffd700;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            background: rgba(255,255,255,0.1);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .rank {
+            font-weight: bold;
+            width: 50px;
+        }
+        
+        .rank-1 { color: #FFD700; }
+        .rank-2 { color: #C0C0C0; }
+        .rank-3 { color: #CD7F32; }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .scoring-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .scoring-info h3 {
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .scoring-info ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .scoring-info li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .scoring-info li:before {
+            content: "⭐";
+            position: absolute;
+            left: 0;
+        }
+        
+        .trophy {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+        
+        .player-score {
+            display: inline-block;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Guild Player Scoring System 🏆</h1>
+        <div class="subtitle">Performance-Based Ranking System</div>
+        
+        <div class="scoring-info">
+            <h3>📊 How Scoring Works</h3>
+            <ul>
+                <li><strong>Attendance:</strong> 100 points (base for showing up)</li>
+                <li><strong>Boss Kills:</strong> 10 points per boss defeated</li>
+                <li><strong>Duration:</strong> 1 point per minute of raid time (max 120)</li>
+                <li><strong>Class Bonus:</strong> 10 points for healers, 15 points for tanks</li>
+                <li><strong>Difficulty Multiplier:</strong> 1.2x for heroic raids</li>
+            </ul>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>📊 Total Reports</h2>
+                <div class="stat-number">192</div>
+            </div>
+            <div class="stat-card">
+                <h2>👥 Scored Players</h2>
+                <div class="stat-number">5414</div>
+            </div>
+            <div class="stat-card">
+                <h2>🎯 Total Points</h2>
+                <div class="stat-number">2,462,344</div>
+            </div>
+            <div class="stat-card">
+                <h2>📈 Avg/Raid</h2>
+                <div class="stat-number">12825</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="stat-card">
+                <h2>🌟 All-Time Leaderboard (Top 30)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Total Points</th>
+                            <th>Reports</th>
+                            <th>Avg Score</th>
+                            <th>Classes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td class="rank rank-1">🥇 1</td>
+                            <td><strong>Tjolla</strong></td>
+                            <td><span class="player-score">38,443</span></td>
+                            <td>160</td>
+                            <td>240.3</td>
+                            <td>Unknown, Druid</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank rank-2">🥈 2</td>
+                            <td><strong>Minto</strong></td>
+                            <td><span class="player-score">36,875</span></td>
+                            <td>148</td>
+                            <td>249.2</td>
+                            <td>Unknown, Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank rank-3">🥉 3</td>
+                            <td><strong>Dunderklumpe</strong></td>
+                            <td><span class="player-score">35,216</span></td>
+                            <td>144</td>
+                            <td>244.6</td>
+                            <td>Priest, Unknown</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 4</td>
+                            <td><strong>Haegstrom</strong></td>
+                            <td><span class="player-score">29,039</span></td>
+                            <td>120</td>
+                            <td>242.0</td>
+                            <td>Unknown, Druid</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 5</td>
+                            <td><strong>Excup</strong></td>
+                            <td><span class="player-score">27,402</span></td>
+                            <td>109</td>
+                            <td>251.4</td>
+                            <td>Unknown, Shaman</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 6</td>
+                            <td><strong>Inå</strong></td>
+                            <td><span class="player-score">26,765</span></td>
+                            <td>108</td>
+                            <td>247.8</td>
+                            <td>Unknown, Mage</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 7</td>
+                            <td><strong>Dpsmage</strong></td>
+                            <td><span class="player-score">25,506</span></td>
+                            <td>103</td>
+                            <td>247.6</td>
+                            <td>Mage</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 8</td>
+                            <td><strong>Nazdrek</strong></td>
+                            <td><span class="player-score">23,312</span></td>
+                            <td>95</td>
+                            <td>245.4</td>
+                            <td>Rogue</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 9</td>
+                            <td><strong>Iskastarn</strong></td>
+                            <td><span class="player-score">22,719</span></td>
+                            <td>92</td>
+                            <td>246.9</td>
+                            <td>Unknown, Mage</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 10</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">22,165</span></td>
+                            <td>83</td>
+                            <td>267.0</td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 11</td>
+                            <td><strong>Tranqleif</strong></td>
+                            <td><span class="player-score">21,863</span></td>
+                            <td>87</td>
+                            <td>251.3</td>
+                            <td>Hunter</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 12</td>
+                            <td><strong>Orgknight</strong></td>
+                            <td><span class="player-score">21,732</span></td>
+                            <td>89</td>
+                            <td>244.2</td>
+                            <td>Unknown, Warlock</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 13</td>
+                            <td><strong>Jwhistle</strong></td>
+                            <td><span class="player-score">19,680</span></td>
+                            <td>79</td>
+                            <td>249.1</td>
+                            <td>Priest, Unknown</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 14</td>
+                            <td><strong>Nåxt</strong></td>
+                            <td><span class="player-score">19,002</span></td>
+                            <td>70</td>
+                            <td>271.5</td>
+                            <td>Priest</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 15</td>
+                            <td><strong>Wezzel</strong></td>
+                            <td><span class="player-score">17,673</span></td>
+                            <td>69</td>
+                            <td>256.1</td>
+                            <td>Unknown, Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 16</td>
+                            <td><strong>Harkshock</strong></td>
+                            <td><span class="player-score">16,583</span></td>
+                            <td>64</td>
+                            <td>259.1</td>
+                            <td>Shaman</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 17</td>
+                            <td><strong>Wargull</strong></td>
+                            <td><span class="player-score">16,135</span></td>
+                            <td>59</td>
+                            <td>273.5</td>
+                            <td>Shaman</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 18</td>
+                            <td><strong>Silum</strong></td>
+                            <td><span class="player-score">14,911</span></td>
+                            <td>57</td>
+                            <td>261.6</td>
+                            <td>Priest, Unknown</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 19</td>
+                            <td><strong>Pack</strong></td>
+                            <td><span class="player-score">14,481</span></td>
+                            <td>57</td>
+                            <td>254.1</td>
+                            <td>Shaman</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 20</td>
+                            <td><strong>Ostbit</strong></td>
+                            <td><span class="player-score">13,077</span></td>
+                            <td>59</td>
+                            <td>221.6</td>
+                            <td>Rogue</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 21</td>
+                            <td><strong>Bigbèlly</strong></td>
+                            <td><span class="player-score">12,665</span></td>
+                            <td>50</td>
+                            <td>253.3</td>
+                            <td>Hunter</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 22</td>
+                            <td><strong>Praeimum</strong></td>
+                            <td><span class="player-score">12,560</span></td>
+                            <td>56</td>
+                            <td>224.3</td>
+                            <td>Warlock</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 23</td>
+                            <td><strong>Misos</strong></td>
+                            <td><span class="player-score">12,472</span></td>
+                            <td>46</td>
+                            <td>271.1</td>
+                            <td>Unknown, Druid</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 24</td>
+                            <td><strong>Kundopuff</strong></td>
+                            <td><span class="player-score">11,586</span></td>
+                            <td>43</td>
+                            <td>269.4</td>
+                            <td>Warlock</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 25</td>
+                            <td><strong>Oro</strong></td>
+                            <td><span class="player-score">11,395</span></td>
+                            <td>41</td>
+                            <td>277.9</td>
+                            <td>Shaman</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 26</td>
+                            <td><strong>Harksmash</strong></td>
+                            <td><span class="player-score">10,496</span></td>
+                            <td>43</td>
+                            <td>244.1</td>
+                            <td>Unknown, Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 27</td>
+                            <td><strong>Djmulis</strong></td>
+                            <td><span class="player-score">10,044</span></td>
+                            <td>44</td>
+                            <td>228.3</td>
+                            <td>Unknown, Rogue</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 28</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">9,884</span></td>
+                            <td>32</td>
+                            <td>308.9</td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 29</td>
+                            <td><strong>Warrin</strong></td>
+                            <td><span class="player-score">9,461</span></td>
+                            <td>41</td>
+                            <td>230.8</td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td class="rank "> 30</td>
+                            <td><strong>Angrax</strong></td>
+                            <td><span class="player-score">9,167</span></td>
+                            <td>41</td>
+                            <td>223.6</td>
+                            <td>Shaman</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="stat-card">
+                <h2>⭐ Recent Raid MVPs</h2>
+                <p style="margin-bottom: 15px; opacity: 0.8;">Highest scorer in each raid</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Raid Title</th>
+                            <th>MVP</th>
+                            <th>Score</th>
+                            <th>Class</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>scarlet</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">240</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>miss first boss scarlet</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">232</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet Enclave</td>
+                            <td><strong>Nifelhiem</strong></td>
+                            <td><span class="player-score">260</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet KEK</td>
+                            <td><strong>Rixw</strong></td>
+                            <td><span class="player-score">242</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet 20%</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">215</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet 15%</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">242</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet</td>
+                            <td><strong>Minto</strong></td>
+                            <td><span class="player-score">262</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">276</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet pump</td>
+                            <td><strong>Minto</strong></td>
+                            <td><span class="player-score">276</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">295</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">256</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet pump</td>
+                            <td><strong>Minto</strong></td>
+                            <td><span class="player-score">240</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet</td>
+                            <td><strong>Minto</strong></td>
+                            <td><span class="player-score">289</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>naxx</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">363</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet pump</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">272</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet Enclave 27.04</td>
+                            <td><strong>Deeé</strong></td>
+                            <td><span class="player-score">379</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet sunday</td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">285</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>scarlet</td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">322</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet Enclave </td>
+                            <td><strong>Framerlol</strong></td>
+                            <td><span class="player-score">362</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                        <tr>
+                            <td>Scarlet Enclave </td>
+                            <td><strong>Warrinn</strong></td>
+                            <td><span class="player-score">306</span></td>
+                            <td>Warrior</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="stat-card">
+                <h2>🎮 How to Check Your Score</h2>
+                <p style="margin: 15px 0;">Use the command line tools to check your personal scores:</p>
+                <pre style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+# Check your average score
+python player_scoring.py --player YourName
+
+# Check a specific raid's leaderboard
+python player_scoring.py --report ReportCode
+
+# Export all scores to JSON
+python player_scoring.py --export
+                </pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
